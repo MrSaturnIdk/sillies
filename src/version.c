@@ -1,5 +1,6 @@
-/// Print C version
+/** Print C version */
 
+#include <stddef.h>
 #include <stdio.h>
 
 #ifndef __STDC_VERSION__
@@ -18,7 +19,6 @@
 #endif
 
 int main(int argc, char* argv[]) {
-    const int STDERR_TTY = isatty(STDERR_FILENO);
     long versionsRaw[] = {
         199409L,
         199901L,
@@ -33,17 +33,22 @@ int main(int argc, char* argv[]) {
         "C17",
         "C23"
     };
-    for (int i = 0; i < sizeof(versionsRaw) / sizeof(versionsRaw[0]); ++i) {
+    int STDERR_TTY = isatty(STDERR_FILENO);
+    size_t i = 0;
+
+    (void)argc;
+    for (i = 0; i < sizeof(versionsRaw) / sizeof(versionsRaw[0]); ++i) {
         if (__STDC_VERSION__ == versionsRaw[i]) {
             printf("C version %s found\n", versionsReadable[i]);
             return 0;
         }
     }
-    fprintf(stderr, "%s: %serror:%s %scould not find C version%s\n",
+    fprintf(stderr, "%s: %serror:%s %scould not find C version: '__STDC_VERSION__' is %ld %s\n",
         argv[0],
         STDERR_TTY ? ANSI_BOLD ANSI_RED : "",
         STDERR_TTY ? ANSI_RESET : "",
         STDERR_TTY ? ANSI_BOLD : "",
+	__STDC_VERSION__,
         STDERR_TTY ? ANSI_RESET : ""
     );
     return 1;

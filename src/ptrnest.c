@@ -1,9 +1,9 @@
-/// Pointer nesting moment
+/** Pointer nesting moment */
 
 #include <stdio.h>
 
 int main(void) {
-    int st = 15; /// Also the amount of times dereferenced
+    int st = 15; /**< Also the amount of times dereferenced */
 
     int *p1 = &st;
     int **p2 = &p1;
