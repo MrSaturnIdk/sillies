@@ -11,6 +11,7 @@ endif()
 message(STATUS "CMAKE_BUILD_TYPE is set to: ${CMAKE_BUILD_TYPE}")
 
 add_executable(declaration src/declaration.c)
+add_executable(eatram src/eatram.c)
 add_executable(ptrnest src/ptrnest.c)
 add_executable(stringtest src/stringtest.c)
 add_executable(utf8 src/utf8.c)
